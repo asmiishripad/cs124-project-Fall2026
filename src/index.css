@@ -1,0 +1,2736 @@
+:root {
+  /* Snowy page and cards */
+  --bg: #f5f3ef;
+  --bg-dots: #e2e6eb;
+  --surface: #ffffff;
+  --surface-2: #f3f1ec;
+  --line: #e1ddd5;
+  --text: #1c2738;
+  --muted: #5b6474;
+  --heading: #1d2f4f;
+  /* Selected choices and tabs */
+  --accent: #25507f;
+  --accent-soft: #e7eef7;
+  /* Main action */
+  --cta: #c8374f;
+  --cta-end: #c24a34;
+  /* Links */
+  --link: #0b6e70;
+  /* Header night sky */
+  --hero-from: #1d2f4f;
+  --hero-to: #2b7a8a;
+  /* Tones for icons and chips */
+  --sun: #b86e00;
+  /* Darker amber for white text on it (the plain amber is too light for that). */
+  --sun-strong: #8f5600;
+  --sun-soft: #fff1d6;
+  /* Darkened 2026-11-08 so small text on soft backgrounds meets 4.5:1 contrast. */
+  --rain: #285f9c;
+  --rain-soft: #e3eefb;
+  --snow: #0b6b71;
+  --snow-soft: #dff4f3;
+  --berry: #a3355f;
+  --berry-soft: #f8e4ec;
+  --gold: #f2c14e;
+  --gold-text: #4a3500;
+  --good: #1d7a4c;
+  --good-soft: #dcf2e5;
+  --warn: #9a5b00;
+  --error: #b3261e;
+  --shadow: 0 1px 2px rgb(28 39 56 / 6%), 0 8px 24px rgb(28 39 56 / 7%);
+  /* Text on a solid colour (a selected tab or chip). */
+  --on-tone: #ffffff;
+
+  color-scheme: light dark;
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1620;
+    --bg-dots: #1a2533;
+    --surface: #172230;
+    --surface-2: #1d2a3a;
+    --line: #2b3a4d;
+    --text: #e8edf3;
+    --muted: #a3afbf;
+    --heading: #eef3f9;
+    --accent: #7fb0e6;
+    --accent-soft: #1d3350;
+    --cta: #c8374f;
+    --cta-end: #c24a34;
+    --link: #6fd0cf;
+    --hero-from: #142238;
+    --hero-to: #1d5563;
+    --sun: #f2b450;
+    --sun-strong: #f2b450;
+    --sun-soft: #3a2c12;
+    --rain: #8bbcf0;
+    --rain-soft: #1a2f48;
+    --snow: #6fd0cf;
+    --snow-soft: #143436;
+    --berry: #f08bb0;
+    --berry-soft: #3a1c2a;
+    --gold: #e9b949;
+    --gold-text: #2e2100;
+    --good: #6fd3a0;
+    --good-soft: #173a2a;
+    --warn: #f0b85a;
+    --error: #f08a82;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 25%);
+    --on-tone: #0f1620;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--bg-dots) 1.2px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+.app {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+h1 {
+  margin: 0 0 0.35rem;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: #ffffff;
+}
+
+.icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+  vertical-align: -0.2em;
+}
+
+/* Header band: a soft icy card with a few drifting snowflakes behind the title. */
+.hero {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+  padding: 1.4rem 1.25rem;
+  border-radius: 20px;
+  color: #ffffff;
+  background:
+    radial-gradient(circle at 96% 12%, rgb(255 255 255 / 85%) 0 2.5px, transparent 3.5px),
+    radial-gradient(circle at 98% 58%, rgb(255 255 255 / 60%) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 92%, rgb(255 255 255 / 75%) 0 3px, transparent 4px),
+    radial-gradient(circle at 60% 6%, rgb(255 255 255 / 50%) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 40% 95%, rgb(255 255 255 / 45%) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 8% 92%, rgb(255 255 255 / 55%) 0 2px, transparent 3px),
+    linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  box-shadow: var(--shadow);
+}
+
+.hero-badge {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 16%);
+  border: 1px solid rgb(255 255 255 / 30%);
+  color: #ffffff;
+  font-size: 1.5rem;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 1.05rem;
+  color: rgb(255 255 255 / 85%);
+}
+
+.suggester {
+  display: grid;
+  gap: 1rem;
+}
+
+.suggest-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.browse-jackets {
+  margin-top: 2.5rem;
+  scroll-margin-top: 1rem;
+}
+
+.browse-jackets > h2 {
+  margin: 0 0 1rem;
+}
+
+.form-section {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.form-section-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--heading);
+}
+
+.form-section-title .icon {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.4rem;
+  box-sizing: border-box;
+  border-radius: 50%;
+}
+
+.section-snow .form-section-title .icon {
+  background: var(--snow-soft);
+  color: var(--snow);
+}
+
+.section-berry .form-section-title .icon {
+  background: var(--berry-soft);
+  color: var(--berry);
+}
+
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.input-with-unit:focus-within {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.field .input-with-unit input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+
+.input-affix {
+  padding: 0 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.input-with-unit:has(input[aria-invalid='true']) {
+  border-color: var(--error);
+}
+
+.chips-field {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chips-field legend {
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.chips,
+.quick-picks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The radio itself is hidden; the chip shows its state and focus. */
+.chip input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.toggle-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle-chip input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--berry);
+}
+
+.toggle-chip:has(input:checked) {
+  border-color: var(--berry);
+  background: var(--berry-soft);
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.field input[aria-invalid='true'] {
+  border-color: var(--error);
+}
+
+.field-hint {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.field-error {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--error);
+}
+
+.form-actions {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+}
+
+.suggest-button {
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--cta), var(--cta-end));
+  box-shadow: 0 4px 14px rgb(200 55 79 / 30%);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.suggest-button:hover {
+  filter: brightness(1.08);
+}
+
+.result {
+  padding: 1.1rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  background: var(--surface);
+  border: 2px solid var(--line);
+}
+
+.result p {
+  margin: 0;
+}
+
+.result-waiting {
+  color: var(--muted);
+  border-style: dashed;
+}
+
+.result-match {
+  border-color: var(--good);
+}
+
+.result-closest {
+  border-color: var(--warn);
+}
+
+.result-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.result-match .result-label {
+  color: var(--good);
+}
+
+.result-closest .result-label {
+  color: var(--warn);
+}
+
+.result-name {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.4rem;
+}
+
+.sample-note {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.forecast {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.forecast-title {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.forecast-hours {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.forecast-hour {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.4rem 0.2rem;
+  border-radius: 8px;
+  background: var(--bg);
+}
+
+.forecast-hour.coldest {
+  outline: 2px solid var(--accent);
+}
+
+.forecast-time {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.forecast-temp {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.forecast-message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.retry-button {
+  justify-self: start;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.panel {
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.tab {
+  display: grid;
+  gap: 0.1rem;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 0.5rem;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.browser {
+  display: grid;
+  gap: 1rem;
+}
+
+.budget {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.budget-label {
+  font-size: 1.05rem;
+}
+
+.budget input[type='range'] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.budget-count {
+  margin: 0;
+  color: var(--muted);
+}
+
+.limit-message {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+}
+
+.jacket-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jacket-card {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+  padding: 1rem;
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.jacket-card.compared {
+  border-color: var(--accent);
+}
+
+.jacket-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.jacket-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.jacket-brand {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.jacket-price {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.price-note {
+  margin: -0.4rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.specs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.specs dt {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.specs dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.tag {
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.jacket-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Links wrap as whole phrases, so a narrow card doesn't break them into stacks of words. */
+.jacket-card-foot a {
+  white-space: nowrap;
+}
+
+.compare-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compare-toggle input {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--accent);
+}
+
+.jacket-card-foot a {
+  color: var(--link);
+}
+
+.comparison {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.comparison-summary {
+  margin: 0;
+}
+
+.comparison table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.comparison th,
+.comparison td {
+  padding: 0.5rem 0.4rem;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.comparison thead th {
+  border-top: 0;
+}
+
+.comparison tbody th {
+  width: 26%;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.comparison td.best {
+  color: var(--good);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 0.3rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--good-soft);
+  color: var(--good);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.remove-button {
+  margin-left: 0.25rem;
+  padding: 0 0.35rem;
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+/* "Show" label plus three equal buttons on one row, so none wraps onto its own line. */
+.fit-choice {
+  display: grid;
+  grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.fit-choice .fit-button {
+  padding-inline: 0.3rem;
+}
+
+.fit-choice-label {
+  font-weight: 600;
+  margin-right: 0.2rem;
+}
+
+.fit-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.fit-button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.quick-budgets {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.quick-budgets .fit-button {
+  padding: 0.4rem 0.2rem;
+}
+
+.sort-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.sort-field select {
+  font: inherit;
+  padding: 0.4rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  max-width: 13rem;
+}
+
+.warmth-help summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.warmth-help p {
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.comparison-anchor {
+  scroll-margin-top: 1rem;
+}
+
+.browser.has-compare-bar,
+.browse-jackets.has-compare-bar {
+  padding-bottom: 4.5rem;
+}
+
+.compare-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  width: min(38rem, calc(100% - 2rem));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  box-shadow: 0 6px 24px rgb(0 0 0 / 25%);
+  font-weight: 600;
+}
+
+.compare-bar-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.bar-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.bar-button.primary {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.picks {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.picks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.picks-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.pick-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.pick-row + .pick-row {
+  border-top: 1px solid var(--line);
+}
+
+.pick-row summary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.pick-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.pick-row summary::after {
+  content: '▾';
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.pick-row details[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.pick-row summary:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: -3px;
+}
+
+.pick-rank {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.pick-row:first-child .pick-rank {
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.pick-main {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.pick-name {
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.pick-meta {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Why this pick fits, visible without opening the row. */
+.pick-why {
+  margin-top: 0.2rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: var(--good);
+}
+
+.pick-price {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.pick-details {
+  padding: 0 1rem 1rem 3.75rem;
+}
+
+.pick-details p {
+  margin: 0;
+}
+
+.badge-gold {
+  background: var(--gold);
+  color: var(--gold-text);
+}
+
+.later-note {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--snow-soft);
+  color: var(--text);
+}
+
+.later-note .icon {
+  margin-top: 0.2rem;
+  color: var(--snow);
+}
+
+.link-button {
+  justify-self: start;
+  padding: 0.2rem 0;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 0;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.no-match {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.budget-hint {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.comparison-brand {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+@media (max-width: 30rem) {
+  .comparison table {
+    font-size: 0.82rem;
+  }
+
+  .comparison th,
+  .comparison td {
+    padding: 0.45rem 0.25rem;
+  }
+
+  .comparison .badge {
+    display: table;
+    margin: 0.2rem 0 0;
+    font-size: 0.66rem;
+  }
+}
+
+.item-search input {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* A visible ring for keyboard users; the browser default disappears on blue selected buttons. */
+:is(button, input, select, summary, a):focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.forecast-precip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--snow);
+}
+
+.pick-details .pick-facts {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.pick-facts a,
+.site-footer a {
+  color: var(--link);
+}
+
+.site-footer {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+.stale-note {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--warn);
+  color: var(--warn);
+}
+
+/* Inside each screen, stack sections on phones. */
+.suggester-input,
+.suggester-output,
+.browser-results {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* Wide screens: use the space beside the main column instead of leaving it empty. */
+@media (min-width: 60rem) {
+  .app {
+    padding: 2rem 1.5rem;
+  }
+
+  /* Find winter gear: questions on the left, the top 3 beside them. */
+  .suggester {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .suggester-output {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    box-sizing: border-box;
+    /* Room so card shadows and focus rings aren't clipped by the scroll area. */
+    padding: 0.25rem;
+    margin: -0.25rem;
+  }
+}
+
+/* Form sections: a soft tint and coloured top edge matching each section's icon. */
+.section-snow {
+  border-top: 4px solid var(--snow);
+  background: linear-gradient(180deg, var(--snow-soft), var(--surface) 6rem);
+}
+
+.section-berry {
+  border-top: 4px solid var(--berry);
+  background: linear-gradient(180deg, var(--berry-soft), var(--surface) 6rem);
+}
+
+.forecast {
+  border-top: 4px solid var(--snow);
+}
+
+/* Jacket cards: coloured by the weather each jacket is made for. */
+.jacket-card {
+  --band: var(--line);
+  --band-soft: var(--surface);
+  border-top: 5px solid var(--band);
+  background: linear-gradient(180deg, var(--band-soft), var(--surface) 5.5rem);
+}
+
+.jacket-card.band-mild {
+  --band: var(--sun);
+  --band-soft: var(--sun-soft);
+}
+
+.jacket-card.band-cold {
+  --band: var(--snow);
+  --band-soft: var(--snow-soft);
+}
+
+.jacket-card.band-very-cold {
+  --band: var(--rain);
+  --band-soft: var(--rain-soft);
+}
+
+.jacket-card.band-extreme {
+  --band: var(--berry);
+  --band-soft: var(--berry-soft);
+}
+
+.band-tag {
+  justify-self: start;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--band);
+  color: var(--text);
+  background: var(--surface);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.how-it-works {
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--cta);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.how-it-works h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+  color: var(--heading);
+}
+
+.how-it-works ol {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.warm-choice {
+  display: grid;
+  gap: 0.4rem;
+}
+
+/* Six temperature buttons in one row of equal widths. */
+.warm-buttons {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.warm-buttons .fit-button {
+  padding: 0.4rem 0.1rem;
+  font-size: 0.9rem;
+}
+
+.empty-list {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.jacket-card.compared .compare-toggle {
+  color: var(--accent);
+}
+
+/* For people who turn off animations in their system settings. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.crash {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.crash-title {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.crash-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.comparison-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.comparison-top .comparison-summary {
+  flex: 1 1 16rem;
+}
+
+.share-comparison {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: end;
+}
+
+.share-fallback {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.share-fallback input {
+  font: inherit;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* What to wear: today's weather and outfit, then the wardrobe. */
+.what-to-wear,
+.what-to-wear-today {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+}
+
+/* On phones the outfit comes first and the hourly forecast backs it up below;
+   on wide screens they sit side by side, forecast on the left. */
+@media (max-width: 59.99rem) {
+  .what-to-wear-today .outfit-panel {
+    order: -1;
+  }
+}
+
+.outfit-panel h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.2rem;
+  color: var(--heading);
+}
+
+.wardrobe {
+  display: grid;
+  gap: 1rem;
+  border-top: 4px solid var(--berry);
+}
+
+.count-pill {
+  padding: 0 0.55rem;
+  border-radius: 999px;
+  background: var(--berry-soft);
+  color: var(--berry);
+  font-size: 0.85rem;
+}
+
+.wardrobe-status {
+  margin: 0;
+}
+
+.wardrobe-group h3,
+.wardrobe-add h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.wardrobe-group ul {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wardrobe-group li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.owned-name {
+  display: block;
+  font-weight: 600;
+}
+
+.owned-detail {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.wardrobe-add {
+  display: grid;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Selects grow to fit their longest option; keep this one inside the screen. */
+.wardrobe-add .field select {
+  width: 100%;
+  min-width: 0;
+}
+
+.wardrobe,
+.wardrobe-add,
+.wardrobe-add .field {
+  min-width: 0;
+}
+
+.wardrobe-add .field input[type='text'],
+.wardrobe-add .field select {
+  font: inherit;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.wardrobe-status {
+  min-height: 1.5em;
+  color: var(--good);
+  font-weight: 600;
+}
+
+/* My clothes: the list beside the ways to add. */
+.my-clothes,
+.my-clothes-add {
+  display: grid;
+  gap: 1rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.toggle-group {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.toggle-group h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.own-toggle[aria-pressed='true'] {
+  border-color: var(--berry);
+  background: var(--berry-soft);
+  color: var(--text);
+}
+
+@media (min-width: 60rem) {
+  .what-to-wear-today {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  /* The forecast stays in view beside a long outfit column, instead of leaving a blank space. */
+  .what-to-wear-today > .forecast {
+    position: sticky;
+    top: 1rem;
+  }
+
+  .my-clothes {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 30rem) {
+  .tab {
+    padding: 0.7rem 0.3rem;
+  }
+}
+
+.wardrobe-add {
+  scroll-margin-top: 1rem;
+}
+
+.outfit-panel {
+  display: grid;
+  gap: 0.85rem;
+  border-top: 4px solid var(--sun);
+}
+
+.outfit-panel h2 {
+  margin: 0;
+}
+
+.outfit-settings {
+  display: grid;
+  gap: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.outfit-settings h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.walk-choice {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.outfit {
+  display: grid;
+  gap: 0.75rem;
+  justify-items: start;
+}
+
+.outfit-headline {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.outfit-picks {
+  display: grid;
+  gap: 0.4rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.outfit-picks li {
+  padding: 0.6rem 0.8rem;
+  border-left: 4px solid var(--good);
+  border-radius: 10px;
+  background: var(--good-soft);
+}
+
+/* One line at the top of Today's outfit and My clothes saying what the section is for. */
+.page-intro {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+}
+
+.outfit-empty {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+
+/* Compare: one compact row of search, Filters, and sort; the filters open below it. */
+.browser-filters {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.filters-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.55rem 0.9rem;
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.filters-toggle[aria-expanded='true'] {
+  background: var(--accent-soft);
+}
+
+.filters-count {
+  min-width: 1.4rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--surface);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.5rem;
+}
+
+.filter-chip {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.filter-panel {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.filter-panel[hidden] {
+  display: none;
+}
+
+.show-results {
+  justify-self: stretch;
+  font: inherit;
+  font-weight: 700;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--surface);
+  cursor: pointer;
+}
+
+/* The count briefly lights up when a filter changes it, so the change is easy to notice. */
+.result-count {
+  margin: 0;
+  padding: 0.2rem 0.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.result-count.count-changed {
+  animation: count-flash 0.9s ease-out;
+}
+
+@keyframes count-flash {
+  from {
+    background: var(--gold);
+    color: var(--gold-text);
+  }
+}
+
+/* Wide screens: open filters become a sidebar, so the jackets beside them change as you tap. */
+@media (min-width: 60rem) {
+  .browser.filters-open {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  /* Stays in view while the jackets scroll, but scrolls itself if taller than the screen. */
+  .filters-open .browser-filters {
+    position: sticky;
+    top: 1rem;
+    max-height: calc(100vh - 2rem);
+    overflow-y: auto;
+    box-sizing: border-box;
+  }
+
+  /* The jackets are already in view beside the filters. */
+  .show-results {
+    display: none;
+  }
+}
+
+/* My clothes: how warm each one-tap jacket is, under its name. */
+.own-toggle-detail {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  opacity: 0.8;
+}
+
+/* Adding a jacket by name sits with the one-tap jackets, since it's the same choice,
+   but stays folded away until you open it so it doesn't push everything else down. */
+.more-ways {
+  margin-top: 0.75rem;
+}
+
+.more-ways summary {
+  cursor: pointer;
+  color: var(--link);
+  font-weight: 600;
+}
+
+.own-jacket {
+  margin-top: 0.75rem;
+}
+
+.spec-search {
+  margin: 0;
+}
+
+.search-results {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.search-results .own-toggle {
+  text-align: left;
+  border-radius: 10px;
+}
+
+/* Each tab has its own colour, carried into that screen's intro and panels,
+   so the parts of a page stand apart instead of all being the same dark grey. */
+.tab-wear,
+.screen-wear {
+  --tone: var(--sun);
+  --tone-strong: var(--sun-strong);
+  --tone-soft: var(--sun-soft);
+}
+
+.tab-clothes,
+.screen-clothes {
+  --tone: var(--berry);
+  --tone-strong: var(--berry);
+  --tone-soft: var(--berry-soft);
+}
+
+.tab-find,
+.screen-find {
+  --tone: var(--rain);
+  --tone-strong: var(--rain);
+  --tone-soft: var(--rain-soft);
+}
+
+.tab .tab-label {
+  color: var(--tone-strong);
+}
+
+.tab[aria-pressed='true'] {
+  background: var(--tone-strong);
+  color: var(--on-tone);
+}
+
+.tab[aria-pressed='true'] .tab-label {
+  color: inherit;
+}
+
+.page-intro {
+  border-left: 4px solid var(--tone);
+  background: var(--tone-soft);
+  color: var(--text);
+}
+
+/* A coloured top edge and a soft wash of the same colour for each panel. */
+.forecast,
+.outfit-panel,
+.wardrobe,
+.my-clothes-add,
+.browser-filters,
+.comparison {
+  border-top: 4px solid var(--panel-tone);
+  background: linear-gradient(180deg, var(--panel-tone-soft), var(--surface) 7rem);
+}
+
+.forecast {
+  --panel-tone: var(--snow);
+  --panel-tone-soft: var(--snow-soft);
+}
+
+.outfit-panel {
+  --panel-tone: var(--sun);
+  --panel-tone-soft: var(--sun-soft);
+}
+
+.wardrobe {
+  --panel-tone: var(--berry);
+  --panel-tone-soft: var(--berry-soft);
+}
+
+.my-clothes-add {
+  --panel-tone: var(--good);
+  --panel-tone-soft: var(--good-soft);
+}
+
+.browser-filters {
+  --panel-tone: var(--rain);
+  --panel-tone-soft: var(--rain-soft);
+}
+
+.comparison {
+  --panel-tone: var(--good);
+  --panel-tone-soft: var(--good-soft);
+}
+
+/* My clothes: jackets, layers, and accessories each get a colour, the same on
+   both sides, so you can see where something you tapped ended up. */
+.tone-jacket {
+  --group-tone: var(--snow);
+  --group-tone-soft: var(--snow-soft);
+}
+
+.tone-layer {
+  --group-tone: var(--sun-strong);
+  --group-tone-soft: var(--sun-soft);
+}
+
+.tone-accessory {
+  --group-tone: var(--rain);
+  --group-tone-soft: var(--rain-soft);
+}
+
+.toggle-group {
+  padding: 0.7rem 0.8rem 0.8rem;
+  border-radius: 12px;
+  border-left: 4px solid var(--group-tone);
+  background: var(--group-tone-soft);
+}
+
+.toggle-group h3,
+.wardrobe-group h3 {
+  color: var(--group-tone);
+}
+
+.toggle-group .own-toggle {
+  background: var(--surface);
+}
+
+.toggle-group .own-toggle[aria-pressed='true'] {
+  border-color: var(--group-tone);
+  background: var(--group-tone);
+  color: var(--on-tone);
+}
+
+.wardrobe-group li {
+  border-left: 3px solid var(--group-tone);
+}
+
+.wardrobe-status:empty {
+  display: none;
+}
+
+/* Only needed when the top 3 is below the form; on wide screens it's beside it. */
+@media (min-width: 60rem) {
+  .jump-to-picks {
+    display: none;
+  }
+}
+
+/* Narrow screens: keep the tabs at the top of the window while you scroll, so you can
+   switch screens from anywhere. Wide screens have sticky sidebars of their own instead. */
+@media (max-width: 59.99rem) {
+  .tabs {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 10;
+    box-shadow: var(--shadow);
+  }
+
+  /* Jumping to a comparison stops below the tabs, not under them. */
+  .comparison-anchor {
+    scroll-margin-top: 6.5rem;
+  }
+}
+
+/* "Added Hat." right under the buttons you tapped, so you can see it worked. */
+.group-status {
+  margin: 0.5rem 0 0;
+  color: var(--good);
+  font-weight: 600;
+}
+
+/* °F / °C switch in the header's top-right corner. */
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* °F / °C and Help, floated together in the header's top-right corner. */
+.header-actions {
+  float: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin: 0 0 0.5rem 0.75rem;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.header-button {
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.header-button[aria-expanded='true'] {
+  background: #ffffff;
+  color: #1d2f4f;
+}
+
+.unit-switch {
+  display: flex;
+  padding: 0.2rem;
+  border: 1px solid rgb(255 255 255 / 35%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 12%);
+}
+
+.unit-switch button {
+  min-width: 2.6rem;
+  padding: 0.3rem 0.6rem;
+  font: inherit;
+  font-weight: 700;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.unit-switch button[aria-pressed='true'] {
+  background: #ffffff;
+  color: #1d2f4f;
+}
+
+/* Selected choices take the colour of the tab you're on (amber, berry, or blue), so each
+   screen reads as one piece. My clothes' own boxes keep their per-group colours. */
+.app .fit-button:not(.own-toggle)[aria-pressed='true'],
+.app .chip:has(input:checked) {
+  border-color: var(--tone-strong);
+  background: var(--tone-strong);
+  color: var(--on-tone);
+}
+
+.pick-list {
+  border-top: 4px solid var(--gold);
+}
+
+/* Gentle feedback when pointing at something you can tap. Only on devices with a
+   mouse, so a tap on a phone doesn't leave a button looking highlighted. */
+.fit-button,
+.chip,
+.tab,
+.filter-chip,
+.retry-button,
+.filters-toggle,
+.jacket-card,
+.pick-row summary {
+  transition:
+    background-color 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    box-shadow 0.15s,
+    transform 0.15s;
+}
+
+@media (hover: hover) {
+  .fit-button:hover,
+  .chip:hover {
+    border-color: var(--tone);
+    color: var(--text);
+  }
+
+  .tab[aria-pressed='false']:hover {
+    background: var(--tone-soft);
+  }
+
+  .retry-button:hover,
+  .filters-toggle:hover {
+    background: var(--accent-soft);
+  }
+
+  .filter-chip:hover {
+    border-color: var(--text);
+  }
+
+  .jacket-card:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      var(--shadow),
+      0 10px 28px rgb(0 0 0 / 12%);
+  }
+
+  .pick-row summary:hover {
+    background: var(--surface-2);
+  }
+}
+
+/* My clothes: "What do you own?" with Add a typical set beside it. */
+.own-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.5rem;
+}
+
+.own-heading-row .form-section-title {
+  margin: 0;
+}
+
+.own-heading-row .retry-button {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+/* Find winter gear: Jackets or Gloves & mittens. */
+.shop-for {
+  margin-bottom: 1rem;
+}
+
+/* Four choices on one row, even on a narrow phone. */
+@media (max-width: 30rem) {
+  .shop-for {
+    gap: 0.3rem;
+  }
+
+  .shop-for .fit-button {
+    padding: 0.4rem 0.55rem;
+    font-size: 0.92rem;
+  }
+}
+
+.accessory-card .band-tag {
+  background: var(--rain-soft);
+  color: var(--rain);
+}
+
+.no-data {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.glove-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin: 0.75rem 0;
+}
+
+.glove-filters .quick-budgets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* The full kit under the top 3: gloves, a hat, boots, and a scarf when very cold, with a total. */
+.kit {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.kit h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.kit-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kit-list li {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.kit-slot {
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.kit-price {
+  font-weight: 600;
+}
+
+.kit-total {
+  margin: 0;
+}
+
+/* Suggested for the weather but over what's left of the budget. */
+.kit-list li.over-budget {
+  border-style: dashed;
+  opacity: 0.85;
+}
+
+.over-budget-note {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sun-strong);
+}
+
+/* Today's outfit: links from what's missing to real ones to buy. */
+.shop-missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+/* Today's outfit: tomorrow and the day after, to plan the night before. */
+.next-days {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.next-days h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--heading);
+}
+
+.next-days .sample-note {
+  margin: 0;
+}
+
+.next-days-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.next-days-list li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--sun-strong);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+/* My clothes: how ready your clothes are for six example winter days. */
+.readiness {
+  display: grid;
+  gap: 0.6rem;
+  border-top: 4px solid var(--berry);
+}
+
+.readiness .form-section-title,
+.readiness-score {
+  margin: 0;
+}
+
+.readiness-score {
+  font-size: 1.05rem;
+}
+
+.readiness-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readiness-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.15rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.readiness-day {
+  display: grid;
+}
+
+.readiness-verdict {
+  font-weight: 700;
+}
+
+.readiness-missing {
+  grid-column: 1 / -1;
+}
+
+.readiness-list li.readiness-ready {
+  border-left-color: var(--good);
+}
+
+.readiness-list li.readiness-ready .readiness-verdict {
+  color: var(--good);
+}
+
+.readiness-list li.readiness-almost {
+  border-left-color: var(--sun-strong);
+}
+
+.readiness-list li.readiness-almost .readiness-verdict {
+  color: var(--sun-strong);
+}
+
+.readiness-list li.readiness-not-warm-enough {
+  border-left-color: var(--berry);
+}
+
+.readiness-list li.readiness-not-warm-enough .readiness-verdict {
+  color: var(--berry);
+}
+
+/* A frostbite warning on very cold days, with its National Weather Service source. */
+.weather-warning {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--berry);
+  border-left: 4px solid var(--berry);
+  border-radius: 10px;
+  background: var(--berry-soft);
+  color: var(--text);
+  font-size: 0.92rem;
+}
+
+/* My clothes: carry your clothes to another browser with a link. */
+.move-clothes {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.move-clothes .sample-note {
+  margin: 0;
+}
+
+/* Today's outfit: a warmer or drier hour to walk, when one is worth waiting for. */
+.best-walk {
+  border-left: 4px solid var(--good);
+}
+
+/* Help: searchable answers about using the app. */
+/* Help and the wishlist open in their own window over the page, which is dimmed behind it. */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: rgb(0 0 0 / 55%);
+  overflow-y: auto;
+}
+
+.modal {
+  display: grid;
+  gap: 0.75rem;
+  width: min(40rem, 100%);
+  box-sizing: border-box;
+}
+
+.help-panel {
+  border-top: 4px solid var(--rain);
+}
+
+@media (max-width: 30rem) {
+  .modal-overlay {
+    padding: 0.75rem;
+  }
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modal-top h2 {
+  margin: 0;
+}
+
+.modal-search input {
+  box-sizing: border-box;
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* The wishlist window: what you've saved to buy, with a running total. */
+.wishlist {
+  border-top: 4px solid var(--berry);
+}
+
+.wishlist .kit-total,
+.wishlist .wardrobe-status {
+  margin: 0;
+}
+
+.wishlist-list {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wishlist-list li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+}
+
+.wishlist-item {
+  display: grid;
+  min-width: 0;
+}
+
+.wishlist-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* "♡ Save" on jacket and gear cards. */
+.save-button {
+  padding: 0.25rem 0.65rem;
+  font: inherit;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--berry);
+  cursor: pointer;
+}
+
+.save-button[aria-pressed='true'] {
+  border-color: var(--berry);
+  background: var(--berry-soft);
+}
+
+/* Where each warmth number in the comparison comes from: the brand, or our estimate. */
+.warmth-source {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.comparison-note {
+  margin: 0.5rem 0 0;
+}
+
+/* Today's outfit: which city the weather is for, with a way to change it. */
+.city-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+}
+
+.city-results p {
+  margin: 0;
+}
+
+.city-list {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.city-option {
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.city-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.city-picker {
+  border-top: 4px solid var(--sun-strong);
+}
+
+/* Phones in landscape and other short screens: the header, sticky tabs, and compare bar would
+   otherwise take most of the height, leaving a thin strip of content (found 2026-11-10). */
+@media (max-height: 30rem) {
+  .hero {
+    padding: 0.6rem 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero-badge,
+  .tagline {
+    display: none;
+  }
+
+  .header-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 0;
+  }
+
+  .tab {
+    padding: 0.35rem 0.5rem;
+  }
+
+  .compare-bar {
+    bottom: 0.4rem;
+    padding: 0.3rem 0.4rem 0.3rem 0.8rem;
+  }
+
+  .bar-button {
+    padding: 0.3rem 0.7rem;
+  }
+}
+
+/* "Your winter": how cold winter gets where you are, above the suggester form. */
+.your-winter {
+  margin-bottom: 1rem;
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.your-winter h3 {
+  margin: 0 0 0.5rem;
+}
+
+/* The price and when it was checked, together at the top right of each card. */
+.price-block {
+  text-align: right;
+}
+
+.price-age {
+  margin: 0.1rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.price-age.stale {
+  font-style: italic;
+}
+
+.price-age-stale {
+  display: block;
+}
+
+/* The jacket search, first on Find winter gear; on wide screens it sits at the right (Asmii). */
+.item-search {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 60rem) {
+  .item-search {
+    width: min(100%, 28rem);
+    margin-left: auto;
+  }
+}
+
+.item-search .sample-note {
+  margin: 0;
+}
+
+/* Matching jackets right under the search box, each with its key facts. */
+.search-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.search-results-list li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.search-result-name {
+  font-weight: 700;
+}
+
+.search-result-facts {
+  font-size: 0.9rem;
+}
+
+.search-results-list .price-age {
+  text-align: left;
+}
+
+/* Show its card and ♡ Save side by side under each match. */
+.search-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.2rem;
+}
+
+/* The label, with "Press /" beside it for keyboards. */
+.item-search-label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.search-shortcut {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.search-shortcut kbd {
+  padding: 0 0.35rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  font-weight: 700;
+}
+
+/* Phones and tablets have no keyboard to press it on. */
+@media (hover: none) {
+  .search-shortcut {
+    display: none;
+  }
+}
+
+/* A card just found from the search box glows for a moment. */
+.jacket-card.just-found {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* In the gear lists the search follows the intro text, so give it room. */
+.browse-jackets > .item-search {
+  margin-top: 0.9rem;
+}
+
+/* "How did this outfit feel?" under today's outfit. */
+.felt-check {
+  /* Full width, so its dividing line matches the next section's (the outfit grid shrinks items). */
+  justify-self: stretch;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--line);
+}
+
+.felt-check .fit-choice-label {
+  margin: 0 0 0.4rem;
+}
+
+/* "When are you outside?": walk times in Adjust for you. */
+.walk-times {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.walk-times .sample-note {
+  margin: 0;
+}
+
+.walk-time-add {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.walk-time-add input {
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Demo weather (a hidden ?demo= link, for recording the video): impossible to mistake. */
+.demo-banner {
+  margin: 0 0 0.8rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+}
+
+/* Help's two groups: "Something's not working?" first, then "How do I…?". */
+.help-group h3 {
+  margin: 1rem 0 0.4rem;
+  font-size: 1rem;
+}
+
+/* Help: each question opens its answer on a page of its own (Asmii, 2026-11-19). */
+.help-questions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.help-question {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.help-question::after {
+  content: ' ›';
+  color: var(--muted);
+}
+
+.help-answer h3 {
+  margin: 0.8rem 0 0.5rem;
+}
+
+.help-answer p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.item-search-results {
+  display: grid;
+  gap: 0.35rem;
+}
+
+/* On wide screens the jacket search at the top of Find winter gear shows its results as a drop-down
+   over the page, instead of pushing everything down and leaving a blank space beside them
+   (found in the video dry run, 2026-11-22). Gear lists and phones keep them in the page. */
+@media (min-width: 60rem) {
+  .app > .item-search {
+    position: relative;
+    z-index: 20;
+  }
+
+  .app > .item-search:not(.is-active) .item-search-results {
+    display: none;
+  }
+
+  .app > .item-search .item-search-results {
+    position: absolute;
+    top: calc(100% + 0.25rem);
+    left: 0;
+    right: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: 0 12px 32px rgb(0 0 0 / 35%);
+  }
+}
+
+/* "Updated 8:05 AM · Refresh" under the forecast. */
+.forecast-updated {
+  margin: 0.35rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}

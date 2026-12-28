@@ -1,0 +1,25 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+node_modules/
+dist/
+.env
+xcuserdata/
+DerivedData/
+__pycache__/
+.venv/
+*.log
+dist-ssr
+*.local
+.netlify
+
+# Kept locally, not committed for now
+CLAUDE-course.md
+.env
+.env.*
